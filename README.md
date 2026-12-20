@@ -45,25 +45,37 @@ Set `RESUME_S3_URL` at the top of the file to the S3 link for your resume PDF.
 The Resume buttons in the nav, hero and Contact section all read from it and
 open in a new tab.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers, static assets)
+
+The site is static, so it deploys as an assets-only Worker. `wrangler.jsonc`
+points Cloudflare at `dist/` and sets `not_found_handling` to serve `404.html`.
+There is no Worker script, so no server code runs.
+
+Through the dashboard:
 
 1. Push this repo to GitHub.
-2. Cloudflare dashboard, Workers and Pages, Create, Pages, Connect to Git.
-3. Pick the repo, then set:
-   - Framework preset: `Astro`
+2. Cloudflare dashboard, Workers and Pages, Create, connect the GitHub repo.
+3. Set:
+   - Project name: `portfolio` (must match `name` in `wrangler.jsonc`)
    - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Node version: set the env var `NODE_VERSION` to `22` if the build fails on
-     an older default.
-4. Save and Deploy.
+   - Deploy command: `npx wrangler deploy`
+4. Deploy.
 
-Every push to the default branch redeploys. Other branches get preview URLs.
+Every push to `main` redeploys. `.nvmrc` pins Node 22 so the build does not
+fall back to an older default.
 
-Via the CLI instead:
+From the CLI instead:
 
 ```bash
+npx wrangler login
 npm run build
-npx wrangler pages deploy dist
+npx wrangler deploy
+```
+
+Check the config without deploying:
+
+```bash
+npx wrangler deploy --dry-run
 ```
 
 ## Deploy to Vercel
