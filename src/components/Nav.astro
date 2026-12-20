@@ -1,0 +1,96 @@
+---
+import { nav, site } from '../data/content';
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-line backdrop-blur-md"
+  style="background-color: color-mix(in oklab, var(--bg) 85%, transparent);"
+>
+  <nav class="mx-auto flex max-w-5xl items-center gap-4 px-5 py-3 sm:px-8" aria-label="Main">
+    <a href="#top" class="shrink-0 font-semibold tracking-tight">{site.name}</a>
+
+    <ul class="ml-auto hidden items-center gap-6 lg:flex">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} class="text-sm text-muted transition-colors hover:text-accent">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="ml-auto flex items-center gap-2 lg:ml-0">
+      <a
+        href={site.resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md border border-line px-3 py-1.5 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-accent"
+      >
+        Resume
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="rounded-md border border-line p-1.5 transition-colors hover:border-[var(--accent)] lg:hidden"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="border-t border-line lg:hidden"
+    style="background-color: var(--bg);"
+  >
+    <ul class="mx-auto max-w-5xl px-5 py-3 sm:px-8">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-menu-link
+              class="block py-2 text-sm text-muted transition-colors hover:text-accent"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  function setMenu(open: boolean) {
+    if (!menu || !menuBtn) return;
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  menuBtn?.addEventListener('click', () => setMenu(Boolean(menu?.hidden ?? true)));
+  document.querySelectorAll('[data-menu-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+</script>

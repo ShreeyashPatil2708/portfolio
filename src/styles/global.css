@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* one accent color */
+  --color-accent: oklch(0.52 0.17 252);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: oklch(0.99 0.002 250);
+    --bg-raised: oklch(1 0 0);
+    --fg: oklch(0.22 0.01 255);
+    --fg-muted: oklch(0.48 0.012 255);
+    --line: oklch(0.9 0.005 255);
+    --accent: oklch(0.52 0.17 252);
+    --accent-bg: oklch(0.96 0.025 252);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-muted {
+    color: var(--fg-muted);
+  }
+  .text-accent {
+    color: var(--accent);
+  }
+  .bg-raised {
+    background-color: var(--bg-raised);
+  }
+  .border-line {
+    border-color: var(--line);
+  }
+}
