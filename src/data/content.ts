@@ -43,13 +43,12 @@ export const about = {
 
 export const experience = [
   {
-    role: 'DevOps / Cloud Engineering Intern',
+    role: 'DevOps and Cloud Engineering Intern',
     org: 'JetaTech Infoservices',
     location: 'Pune, hybrid',
     period: '12/2026 to present',
     points: [
-      'Works mainly on AWS ECS, and on how EC2 and service logs are maintained across services.',
-      'Assigned to study high availability architecture for cloud deployments in depth for upcoming projects.',
+      'Work on AWS ECS and log management across EC2 and other services, and study high availability architecture, in the DevOps and cloud team of an industrial IoT software company.',
     ],
   },
   {
@@ -58,21 +57,19 @@ export const experience = [
     location: 'Seri Iskandar, Malaysia',
     period: '07/2026 to 09/2026',
     points: [
-      'Built a Terraform and Python harness that forces AWS Lambda cold starts, with every record traced to its CloudWatch REPORT log line.',
-      'Validated the forcing method with a burst experiment where forced and real cold starts matched within 0.6%, then used bootstrap confidence intervals and Holm-corrected tests.',
-      'Capacity and cost analysis. See the Lambda cold start study in Projects.',
+      'Ran an empirical study of AWS Lambda cold-start latency and cost after the August 2025 INIT billing change: 65,651 invocations across 292 configurations (9 runtimes, 2 architectures, 3 memory sizes, 2 regions).',
+      'Built the experiment infrastructure with Terraform and a Python harness that forced cold starts, validated with a burst experiment. Found that restoring an already-used SnapStart snapshot is 51% to 54% faster than a freshly published one, which can skew benchmarks.',
+      'Built a recommender that predicts p95 latency for withheld configurations with 12.1% mean error. Follow-up experiments found host CPU generation shifts latency 16% to 78% within a region. Paper in progress.',
     ],
   },
   {
-    // Added from your resume. Remove this block if you do not want it on the site.
     role: 'AWS Cloud Intern',
     org: 'F13 Technologies',
     location: 'Remote',
     period: '11/2025 to 01/2026',
     points: [
-      'Deployed serverless workflows for an AI-based attendance system, centralized logging and event ticketing using Lambda, EC2, S3, DynamoDB, OpenSearch and Cognito.',
-      'Managed and monitored cloud infrastructure (EC2, VPC, ELB, IAM, CloudWatch) and centralized logging pipelines, and supported access control, scalability configuration and incident troubleshooting.',
-      'Assisted in root cause analysis, documented standard operating procedures, and contributed to architecture reviews and cost estimation with senior engineers.',
+      'Deployed serverless workflows for an AI-based attendance system, centralized logging and event ticketing using Lambda, EC2, S3, DynamoDB, OpenSearch and Cognito, with API Gateway, CloudWatch, ELB and VPC.',
+      'Contributed to architecture documentation, cost estimation and design reviews.',
     ],
   },
 ];
