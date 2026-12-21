@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  Source for public/og.png (the social share card used by LinkedIn, X, Slack, WhatsApp).
+  Edit this file, then regenerate the PNG at exactly 1200x630:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+    --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+    --virtual-time-budget=6000 --screenshot=public/og.png "file://$PWD/scripts/og-image.html"
+
+  After deploying, re-scrape the page at https://www.linkedin.com/post-inspector/
+  so LinkedIn drops its cached (preview-less) copy.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1200px; height:630px; }
+  body {
+    font-family:'Inter', -apple-system, system-ui, sans-serif;
+    background:#fcfcfd;
+    color:#33373f;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:72px 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .glow {
+    position:absolute; top:-320px; right:-260px;
+    width:760px; height:760px; border-radius:50%;
+    background:radial-gradient(circle, rgba(47,95,216,0.16) 0%, rgba(47,95,216,0.045) 45%, rgba(47,95,216,0) 70%);
+  }
+  .top { display:flex; align-items:center; gap:16px; position:relative; }
+  .mark {
+    width:56px; height:56px; border-radius:14px; background:#2f5fd8;
+    color:#fff; font-size:30px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .domain { font-size:20px; font-weight:500; color:#6b7280; letter-spacing:-0.01em; }
+  .mid { position:relative; }
+  h1 { font-size:86px; font-weight:700; letter-spacing:-0.035em; line-height:1; color:#1f232b; }
+  .role {
+    margin-top:22px; font-size:34px; font-weight:600;
+    letter-spacing:-0.02em; color:#2f5fd8;
+  }
+  p {
+    margin-top:22px; font-size:25px; line-height:1.45; font-weight:400;
+    color:#6b7280; max-width:860px; letter-spacing:-0.01em;
+  }
+  .tags { display:flex; gap:12px; position:relative; }
+  .tag {
+    font-size:21px; font-weight:500; color:#4b5563;
+    border:1px solid #e3e5ea; background:#fff;
+    border-radius:999px; padding:11px 22px;
+  }
+  .bar { position:absolute; left:0; top:0; bottom:0; width:10px; background:#2f5fd8; }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow"></div>
+  <div class="top">
+    <div class="mark">S</div>
+    <div class="domain">portfolio.patilshreeyash2708.workers.dev</div>
+  </div>
+  <div class="mid">
+    <h1>Shreeyash Patil</h1>
+    <div class="role">Cloud &amp; SRE</div>
+    <p>Final-year Computer Engineering student at PCCOE Pune. Cloud infrastructure and SRE, with AWS as the primary strength.</p>
+  </div>
+  <div class="tags">
+    <span class="tag">AWS</span>
+    <span class="tag">Terraform</span>
+    <span class="tag">Kubernetes</span>
+    <span class="tag">CI/CD</span>
+    <span class="tag">Observability</span>
+  </div>
+</body>
+</html>
